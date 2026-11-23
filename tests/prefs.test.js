@@ -70,7 +70,8 @@ if (dfrom < 0 || dto < 0) {
 }
 const DB = new Function(dnsJs.slice(dfrom, dto) + "\nreturn {" +
   " dnsVal: dnsVal, dnsOk: dnsOk, dnsValidate: dnsValidate," +
-  " DNS_DIRECT_DEFAULT: DNS_DIRECT_DEFAULT, DNS_REMOTE_DEFAULT: DNS_REMOTE_DEFAULT" +
+  " DNS_DIRECT_DEFAULT: DNS_DIRECT_DEFAULT, DNS_REMOTE_DEFAULT: DNS_REMOTE_DEFAULT," +
+  " DNS_DIRECT_PRESETS: DNS_DIRECT_PRESETS, DNS_REMOTE_PRESETS: DNS_REMOTE_PRESETS" +
 "};")();
 
 let pass = 0;
@@ -298,6 +299,15 @@ check("dns: validation reports one reason for both fields", () => {
 check("dns: the UI defaults match the shell fallbacks", () => {
   eq(DB.DNS_DIRECT_DEFAULT, "https://223.5.5.5/dns-query");
   eq(DB.DNS_REMOTE_DEFAULT, "https://1.1.1.1/dns-query");
+});
+
+// 预设按钮是给人点的，点一条却存不进去就等于坏项，所以每条都必须
+// 通过 dnsOk；同时不许重复（重复会在列表里出现两个一样的选项）。
+check("dns: every preset is a value the shell would accept", () => {
+  [DB.DNS_DIRECT_PRESETS, DB.DNS_REMOTE_PRESETS].forEach((list) => {
+    list.forEach((v) => eq(DB.dnsOk(v), true, `preset ${v} must be accepted`));
+    eq(new Set(list).size, list.length, "presets must not repeat");
+  });
 });
 
 if (failures.length) {

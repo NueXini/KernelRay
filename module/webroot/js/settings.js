@@ -3,7 +3,7 @@ import { els } from "./els.js";
 import { busy, setBusy, toast, refreshPage } from "./main.js";
 import { exec, CLI, STATE, SETTINGS, hasBridge, writeState, writeSettings } from "./bridge.js";
 import { portsNormalize, portsValidate, portVal } from "./ports.js";
-import { dnsVal, dnsValidate } from "./dns.js";
+import { dnsVal, dnsValidate, DNS_DIRECT_PRESETS, DNS_REMOTE_PRESETS } from "./dns.js";
 import { lastKv, setButtons } from "./status.js";
 import { themePref, langPref, logLines } from "./prefs.js";
 
@@ -90,6 +90,52 @@ function setPortDirty(field, val) { portsDirty[field] = val; }
 // shell 的 `dns` 命令渲染/重启（与端口的手势同构）。
 var dnsDirty = { direct: false, remote: false };
 
+// 两个字段的输入框与右侧预设按钮。输入框是唯一来源：预设按钮只是
+// 替用户敲一遍，所以列表里没有“自定义”项，输入框随时可以自由填写。
+var DNS_FIELDS = [
+  { key: "direct", input: "iDnsDirect", select: "selDnsDirect", presets: DNS_DIRECT_PRESETS },
+  { key: "remote", input: "iDnsRemote", select: "selDnsRemote", presets: DNS_REMOTE_PRESETS }
+];
+
+function dnsField(key) {
+  for (var i = 0; i < DNS_FIELDS.length; i++) {
+    if (DNS_FIELDS[i].key === key) { return DNS_FIELDS[i]; }
+  }
+  return null;
+}
+
+// 选项由 dns.js 的数据渲染。select 本身透明地盖在输入框右端当按钮；
+// 渲染完和每次选完都清掉选中项，否则连着选同一条不会触发 change，
+// 输入框就填不进去。
+function renderDnsPresets() {
+  for (var i = 0; i < DNS_FIELDS.length; i++) {
+    var f = DNS_FIELDS[i];
+    var sel = els[f.select];
+    sel.textContent = "";
+    sel.setAttribute("aria-label", T.dnsPresetAria);
+    for (var j = 0; j < f.presets.length; j++) {
+      var o = document.createElement("option");
+      o.value = f.presets[j];
+      o.textContent = f.presets[j];
+      sel.appendChild(o);
+    }
+    sel.selectedIndex = -1;
+  }
+}
+
+// 预设按钮 -> 输入框：选中即填入并标记为待保存，然后清掉选中项，
+// 这样连着选同一条也能再次生效。
+function dnsPresetChange(key) {
+  var f = dnsField(key);
+  if (!f) { return; }
+  var sel = els[f.select];
+  var v = sel.selectedIndex < 0 ? "" : sel.value;
+  sel.selectedIndex = -1;
+  if (!v) { return; }
+  els[f.input].value = v;
+  setDnsDirty(key, true);
+}
+
 function parseSettings(text) {
   var s = null;
   try { s = JSON.parse((text || "").trim()); } catch (e) { s = null; }
@@ -153,4 +199,4 @@ function resetDnsDirty() {
 function setDnsDirty(field, val) { dnsDirty[field] = val; }
 // ---- end dns upstream settings ----
 
-export { portsDirty, renderPrefs, refreshSettings, doSavePorts, resetPortsDirty, setPortDirty, dnsDirty, refreshDns, doSaveDns, resetDnsDirty, setDnsDirty };
+export { portsDirty, renderPrefs, refreshSettings, doSavePorts, resetPortsDirty, setPortDirty, dnsDirty, refreshDns, doSaveDns, resetDnsDirty, setDnsDirty, renderDnsPresets, dnsPresetChange };

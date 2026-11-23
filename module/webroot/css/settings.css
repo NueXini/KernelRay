@@ -27,6 +27,20 @@ textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
 }
 .portfield input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
 .portfield input:disabled { opacity: 0.55; }
+/* 输入框右侧的预设按钮：select 透明地盖在箭头上，点它弹原生选择器，
+   所以没有自绘菜单，也就没有自绘菜单的关闭/遮挡问题。 */
+.dns-field { position: relative; display: flex; }
+.dns-field input { padding-right: 44px; }
+.dns-pick {
+  position: absolute; top: 0; right: 0; width: 44px; height: 100%;
+  border: 0; padding: 0; background: none; opacity: 0; appearance: none; font: inherit;
+}
+.dns-field::after {
+  content: ""; position: absolute; top: 50%; right: 17px; width: 8px; height: 8px;
+  margin-top: -6px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted);
+  transform: rotate(45deg); pointer-events: none;
+}
+.dns-field:has(.dns-pick:disabled)::after { opacity: 0.4; }
 #ports-save { width: 100%; margin-top: 12px; }
 /* 诊断包按钮与保存按钮同型：直接住在 cardsec 里，flex: 1 帮不了它，
    占满卡片宽，与上面的说明文字留出间隔。 */

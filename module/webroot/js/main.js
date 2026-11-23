@@ -2,7 +2,7 @@ import { T, setLang } from "./i18n.js";
 import { els } from "./els.js";
 import { hasBridge, exec, CLI, LOG_LEVELS } from "./bridge.js";
 import { THEMES, LANGS, LOG_LINE_STEPS, themePref, langPref, logLines, loadPrefs, setPref } from "./prefs.js";
-import { renderPrefs, refreshSettings, doSavePorts, setPortDirty, refreshDns, doSaveDns, setDnsDirty } from "./settings.js";
+import { renderPrefs, refreshSettings, doSavePorts, setPortDirty, refreshDns, doSaveDns, setDnsDirty, renderDnsPresets, dnsPresetChange } from "./settings.js";
 import { setButtons, routeValue, refreshStatus, lastKv, coreRunning } from "./status.js";
 import { clearCurrentLog, setLogSource, updateLogNav, refreshLog, renderLog, clearLogLabel, logSource, lastLogSize, invalidateLog } from "./log.js";
 import { renderNodeList, invalidateList, findNodeById, canCheckNode, askDelete, confirmDelete, confirmBatchDelete, refreshNodes, editMode, confirmId, checkSet, lastStateObj, lastApplied, setConfirmId, toggleCheck, toggleEditMode, setCheck, setBatchConfirm, toggleCollapse } from "./nodelist.js";
@@ -83,6 +83,7 @@ function label(key) {
   els.lSetDnsDirect.textContent = T.setDnsDirect;
   els.lSetDnsRemote.textContent = T.setDnsRemote;
   els.dnsSave.textContent = T.dnsSave;
+  renderDnsPresets();
   els.lSetDev.textContent = T.setDev;
   els.diagHint.textContent = T.diagHint;
   els.diagCollect.textContent = diagBusy ? T.diagCollecting : T.diagCollect;
@@ -398,6 +399,8 @@ els.portsSave.addEventListener("click", doSavePorts);
 els.iSocks.addEventListener("input", function () { setPortDirty("socks", true); });
 els.iHttp.addEventListener("input", function () { setPortDirty("http", true); });
 els.dnsSave.addEventListener("click", doSaveDns);
+els.selDnsDirect.addEventListener("change", function () { dnsPresetChange("direct"); });
+els.selDnsRemote.addEventListener("change", function () { dnsPresetChange("remote"); });
 els.iDnsDirect.addEventListener("input", function () { setDnsDirty("direct", true); });
 els.iDnsRemote.addEventListener("input", function () { setDnsDirty("remote", true); });
 

@@ -43,6 +43,7 @@ var els = {
   iSocks: $("i-socks"), iHttp: $("i-http"), portsSave: $("ports-save"),
   lSetPorts: $("l-set-ports"), lSetPortsHint: $("l-set-ports-hint"),
   iDnsDirect: $("i-dns-direct"), iDnsRemote: $("i-dns-remote"), dnsSave: $("dns-save"),
+  selDnsDirect: $("sel-dns-direct"), selDnsRemote: $("sel-dns-remote"),
   lSetDns: $("l-set-dns"), lSetDnsDirect: $("l-set-dns-direct"),
   lSetDnsRemote: $("l-set-dns-remote"),
   lSetRouteMode: $("l-set-route-mode"),

@@ -14,6 +14,31 @@
 var DNS_DIRECT_DEFAULT = "https://223.5.5.5/dns-query";
 var DNS_REMOTE_DEFAULT = "https://1.1.1.1/dns-query";
 
+// 设置页的下拉预设。它们只往输入框里填值，输入框仍是保存的唯一来源，
+// 所以列表里少一个值不会把人卡住。每条预设都必须能通过 dnsOk()，
+// tests/prefs.test.js 守着这条不变量（否则选中一条就保存不了）。
+var DNS_DIRECT_PRESETS = [
+  "223.5.5.5",
+  "223.6.6.6",
+  "119.29.29.29",
+  "https://223.5.5.5/dns-query",
+  "https://223.6.6.6/dns-query",
+  "https://1.12.12.12/dns-query",
+  "https://120.53.53.53/dns-query"
+];
+
+var DNS_REMOTE_PRESETS = [
+  "1.1.1.1",
+  "8.8.8.8",
+  "8.8.4.4",
+  "9.9.9.9",
+  "https://1.1.1.1/dns-query",
+  "https://8.8.8.8/dns-query",
+  "https://8.8.4.4/dns-query",
+  "https://9.9.9.9/dns-query",
+  "https://94.140.14.14/dns-query"
+];
+
 function dnsVal(raw) {
   return typeof raw === "string" ? raw.trim() : "";
 }
@@ -42,4 +67,4 @@ function dnsValidate(direct, remote) {
 }
 // ---- end dns upstream settings ----
 
-export { DNS_DIRECT_DEFAULT, DNS_REMOTE_DEFAULT, dnsVal, dnsOk, dnsValidate };
+export { DNS_DIRECT_DEFAULT, DNS_REMOTE_DEFAULT, DNS_DIRECT_PRESETS, DNS_REMOTE_PRESETS, dnsVal, dnsOk, dnsValidate };

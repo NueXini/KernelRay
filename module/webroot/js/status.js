@@ -36,6 +36,8 @@ function setButtons() {
   els.portsSave.disabled = busy || !hasBridge;
   els.iDnsDirect.disabled = !hasBridge;
   els.iDnsRemote.disabled = !hasBridge;
+  els.selDnsDirect.disabled = !hasBridge;
+  els.selDnsRemote.disabled = !hasBridge;
   els.dnsSave.disabled = busy || !hasBridge;
   els.diagCollect.disabled = busy || diagBusy || !hasBridge;
   els.diagCollect.textContent = diagBusy ? T.diagCollecting : T.diagCollect;
